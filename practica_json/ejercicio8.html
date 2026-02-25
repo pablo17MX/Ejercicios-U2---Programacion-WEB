@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Solución</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 30px;
+            background-color: #f0f2f5;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .promedio-row {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1 id="titulo-curso"></h1>
+        <div id="tabla-contenedor"></div>
+    </div>
+
+    <script>
+        const data = {
+            "curso": "Programación Web",
+            "alumnos": [
+                { "nombre": "Ana", "calificacion": 95 },
+                { "nombre": "Luis", "calificacion": 88 }
+            ]
+        };
+
+        function inicializar() {
+            const titulo = document.getElementById('titulo-curso');
+
+            titulo.textContent = "Curso: " + data.curso;
+
+            const alumnosOrdenados = data.alumnos.sort((a, b) => {
+                return b.calificacion - a.calificacion;
+            });
+
+            const suma = alumnosOrdenados.reduce((total, alumno) => total + alumno.calificacion, 0);
+            const promedio = suma / alumnosOrdenados.length;
+
+            let tablaHTML = "<table><thead><tr><th>Alumno</th><th>Calificación</th></tr></thead><tbody>";
+
+            alumnosOrdenados.forEach(alumno => {
+                tablaHTML += "<tr><td>" + alumno.nombre + "</td><td>" + alumno.calificacion + "</td></tr>";
+            });
+
+            tablaHTML += "<tr class='promedio-row'><td>Promedio del Grupo</td><td>" + promedio.toFixed(2) + "</td></tr>";
+            tablaHTML += "</tbody></table>";
+
+            document.getElementById('tabla-contenedor').innerHTML = tablaHTML;
+        }
+
+        window.onload = inicializar;
+    </script>
+</body>
+
+</html>

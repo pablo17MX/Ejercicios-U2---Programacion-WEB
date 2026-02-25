@@ -1,0 +1,72 @@
+{
+    "libros": [
+        {
+            "id_libro": "LIB001",
+            "titulo": "Harry Potter y la Piedra Filosofal",
+            "id_autor": "AUT01",
+            "id_categoria": "CAT_FIC",
+            "anio_publicacion": 1997
+        },
+        {
+            "id_libro": "LIB002",
+            "titulo": "Viaje al Centro de la Tierra",
+            "id_autor": "AUT02",
+            "id_categoria": "CAT_FIC",
+            "anio_publicacion": 1864
+        },
+        {
+            "id_libro": "LIB003",
+            "titulo": "After",
+            "id_autor": "AUT03",
+            "id_categoria": "CAT_ROM",
+            "anio_publicacion": 2014
+        }
+    ],
+    "autores": [
+        {
+            "id_autor": "AUT01",
+            "nombre": "J.K. Rowling",
+            "nacionalidad": "Británnica"
+        },
+        {
+            "id_autor": "AUT02",
+            "nombre": "Julio Verne",
+            "nacionalidad": "Francesa"
+        },
+        {
+            "id_autor": "AUT03",
+            "nombre": "Anna Todd",
+            "nacionalidad": "Estadounidense"
+        }
+    ],
+    "categorias": [
+        { "id_categoria": "CAT_FIC", "nombre": "Ficción" },
+        { "id_categoria": "CAT_CIE", "nombre": "Ciencia" },
+        { "id_categoria": "CAT_ROM", "nombre": "Romance" }
+    ],
+    "usuarios": [
+        {
+            "id_usuario": "USR101",
+            "nombre": "Ana García",
+            "correo": "ana.garcia@email.com"
+        }
+    ],
+    "prestamos": [
+        {
+            "id_prestamo": "PREST_001",
+            "id_usuario": "USR101",
+            "id_libro": "LIB001",
+            "fecha_salida": "2024-02-15",
+            "fecha_devolucion_esperada": "2024-03-01",
+            "estado": "entregado"
+        },
+        {
+            "id_prestamo": "PREST_002",
+            "id_usuario": "USR101",
+            "id_libro": "LIB003",
+            "fecha_salida": "2024-02-20",
+            "fecha_devolucion_esperada": "2024-03-05",
+            "estado": "pendiente"
+        }
+    ]
+}

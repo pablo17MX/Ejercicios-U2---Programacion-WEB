@@ -1,0 +1,7 @@
+{
+    "codigo_estado": 404,
+    "error": "Not Found",
+    "mensaje": "El usuario con el ID solicitado no fue encontrado en el sistema.",
+    "timestamp": "2024-05-20T14:05:00Z",
+    "path": "/usuarios/999"
+}

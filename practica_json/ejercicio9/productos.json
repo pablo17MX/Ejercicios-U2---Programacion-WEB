@@ -1,0 +1,65 @@
+[
+    {
+        "id": 1,
+        "nombre": "Laptop Pro Retina",
+        "categoria": "Electronica",
+        "precio": 25999,
+        "url": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80"
+    },
+    {
+        "id": 1,
+        "nombre": "Paquete Harry Potter (Colección de Libros 1-7) Edición Especial",
+        "categoria": "Libros",
+        "precio": 2337,
+        "url": "https://m.media-amazon.com/images/I/41XluB8LxmL._SY342_.jpg"
+    },
+    {
+        "id": 1,
+        "nombre": "JBL Tune 510BT - Auriculares in-Ear inalámbricos",
+        "categoria": "Electronica",
+        "precio": 699,
+        "url": "https://m.media-amazon.com/images/I/61kFL7ywsZS._AC_SY450_.jpg"
+    },
+    {
+        "id": 1,
+        "nombre": "Cámara Web Techzone tzcampc02",
+        "categoria": "Electronica",
+        "precio": 879,
+        "url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcR0web3J-3zgHU3QiNyyRaNtusW0JgpM37OkQGIF4T25jjkjsdKhClvx3EwSFULTS_OMnVCdWOZQLSY7DOgECh2nSDZnQ30GPKAKkjTO8FcTUBFV909SMBSotk"
+    },
+    {
+        "id": 2,
+        "nombre": "Mouse Vertical Ergo",
+        "categoria": "Electronica",
+        "precio": 850,
+        "url": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80"
+    },
+    {
+        "id": 3,
+        "nombre": "Teclado Mecánico RGB",
+        "categoria": "Electronica",
+        "precio": 1500,
+        "url": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=500&q=80"
+    },
+    {
+        "id": 4,
+        "nombre": "Silla Executive Gold",
+        "categoria": "Muebles",
+        "precio": 5200,
+        "url": "https://images.unsplash.com/photo-1505797149-43b0069ec26b?w=500&q=80"
+    },
+    {
+        "id": 5,
+        "nombre": "Escritorio Elevable",
+        "categoria": "Muebles",
+        "precio": 8900,
+        "url": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=500&q=80"
+    },
+    {
+        "id": 6,
+        "nombre": "Monitor Gamer 144hz",
+        "categoria": "Electronica",
+        "precio": 6700,
+        "url": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80"
+    }
+]

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Respuestas JSON - Ejercicio 7</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        .status {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .code-200 {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .code-201 {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .code-404 {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Simulación de API REST (JSON)</h1>
+        <p>Haz clic en los botones para cargar la respuesta de cada archivo .json</p>
+
+        <div class="card">
+            <h2>1. GET /usuarios</h2>
+            <span class="status code-200">Status: 200 OK</span>
+            <button onclick="cargarJSON('usuarios.json', 'res-usuarios')">Cargar Datos</button>
+            <pre id="res-usuarios">// Los datos aparecerán aquí...</pre>
+        </div>
+
+        <div class="card">
+            <h2>2. GET /usuarios/3</h2>
+            <span class="status code-200">Status: 200 OK</span>
+            <button onclick="cargarJSON('usuario_3.json', 'res-usuario-3')">Ver Detalle ID: 3</button>
+            <pre id="res-usuario-3">// Los datos aparecerán aquí...</pre>
+        </div>
+
+        <div class="card">
+            <h2>3. POST /usuarios</h2>
+            <span class="status code-201">Status: 201 Created</span>
+            <button onclick="cargarJSON('usuario_creado.json', 'res-post')">Simular Registro</button>
+            <pre id="res-post">// Los datos aparecerán aquí...</pre>
+        </div>
+
+        <div class="card">
+            <h2>4. Error de Recurso</h2>
+            <span class="status code-404">Status: 404 Not Found</span>
+            <button onclick="cargarJSON('error_404.json', 'res-error')">Simular Error</button>
+            <pre id="res-error">// Los datos aparecerán aquí...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function cargarJSON(archivo, idContenedor) {
+            const contenedor = document.getElementById(idContenedor);
+            contenedor.textContent = "Cargando...";
+
+            try {
+                const respuesta = await fetch(archivo);
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo encontrar el archivo " + archivo);
+                }
+
+                const datos = await respuesta.json();
+
+                contenedor.textContent = JSON.stringify(datos, null, 4);
+            } catch (error) {
+                contenedor.textContent = "Error: " + error.message +
+                    "\n\nNota: Para que fetch funcione, debes usar un servidor local (como Live Server en VS Code) " +
+                    "o subir los archivos a un hosting. Abrir el archivo directamente (file://) puede fallar por seguridad.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

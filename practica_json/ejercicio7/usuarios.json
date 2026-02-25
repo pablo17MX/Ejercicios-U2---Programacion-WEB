@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nombre": "Pablo Córdoba",
+        "correo": "pcordoba017@gmail.com@email.com",
+        "activo": true
+    },
+    {
+        "id": 2,
+        "nombre": "Luis Rodríguez",
+        "correo": "luis.rod@email.com",
+        "activo": true
+    },
+    {
+        "id": 3,
+        "nombre": "Paola Jiménez",
+        "correo": "pao.j@email.com",
+        "activo": false
+    }
+]

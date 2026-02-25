@@ -1,0 +1,10 @@
+{
+    "mensaje": "Usuario creado exitosamente",
+    "usuario": {
+        "id": 4,
+        "nombre": "Kevin Cruz",
+        "correo": "kevin.s@email.com",
+        "activo": true,
+        "creado_en": "2024-05-20T14:00:00Z"
+    }
+}

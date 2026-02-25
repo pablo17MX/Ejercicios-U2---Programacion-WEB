@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Store | Catálogo Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #0c3370;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        nav {
+            background: #1e293b;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .filter-bar {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            /* Para móviles */
+        }
+
+        input,
+        select {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav><a href="#" class="logo"><span>STORE</span></a></nav>
+
+    <div class="container">
+        <div class="filter-bar">
+            <input type="text" id="busqueda" placeholder="Buscar por nombre..." oninput="filtrarYOrdenar()">
+
+            <select id="categoria" onchange="filtrarYOrdenar()">
+                <option value="todos">Todas las categorías</option>
+                <option value="Electronica">Electrónica</option>
+                <option value="Muebles">Muebles</option>
+                <option value="Libros">Libros</option>
+            </select>
+
+            <select id="orden" onchange="filtrarYOrdenar()">
+                <option value="default">Ordenar por...</option>
+                <option value="barato">Precio: Más bajo primero</option>
+                <option value="caro">Precio: Más alto primero</option>
+            </select>
+        </div>
+
+        <div id="catalogo" class="grid"></div>
+    </div>
+
+    <script>
+        let db = [];
+
+        // 1. fetch()
+        async function cargar() {
+            try {
+                const res = await fetch('productos.json');
+                db = await res.json();
+                mostrar(db);
+            } catch (e) {
+                document.getElementById('catalogo').innerHTML =
+                    "<p style='color:white'>Error al cargar productos.json. Asegúrate de usar Live Server (HTTP).</p>";
+            }
+        }
+
+        // 2. DOM 
+        function mostrar(lista) {
+            const catalogo = document.getElementById('catalogo');
+            catalogo.innerHTML = "";
+
+            lista.forEach(p => {
+                catalogo.innerHTML += `
+                    <div class="card">
+                        <img src="${p.url}" class="card-img" alt="${p.nombre}">
+                        <div class="card-body">
+                            <small style="color:var(--primary)">${p.categoria}</small>
+                            <h3 style="margin:5px 0">${p.nombre}</h3>
+                            <span class="price">$${p.precio.toLocaleString()}</span>
+                            <button class="btn">Comprar ahora</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // 3. Filtrado
+        function filtrarYOrdenar() {
+            const texto = document.getElementById('busqueda').value.toLowerCase();
+            const cat = document.getElementById('categoria').value;
+            const orden = document.getElementById('orden').value;
+
+            let resultados = db.filter(p => {
+                const coincideNombre = p.nombre.toLowerCase().includes(texto);
+                const coincideCat = (cat === 'todos' || p.categoria === cat);
+                return coincideNombre && coincideCat;
+            });
+
+            if (orden === "barato") {
+                resultados.sort((a, b) => a.precio - b.precio);
+            } else if (orden === "caro") {
+                resultados.sort((a, b) => b.precio - a.precio);
+            }
+
+            mostrar(resultados);
+        }
+
+        window.onload = cargar;
+    </script>
+</body>
+
+</html>

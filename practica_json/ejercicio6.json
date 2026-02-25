@@ -1,0 +1,25 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "Validador de Usuario",
+            "type": "object",
+                "properties": {
+        "id": {
+            "description": "Identificador único del usuario",
+                "type": "integer"
+        },
+        "nombre": {
+            "description": "Nombre completo del usuario",
+                "type": "string"
+        },
+        "correo": {
+            "description": "Dirección de correo electrónico",
+                "type": "string",
+                    "format": "email"
+        },
+        "activo": {
+            "description": "Estado de la cuenta",
+                "type": "boolean"
+        }
+    },
+    "required": ["id", "nombre"]
+}
